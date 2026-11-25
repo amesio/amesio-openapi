@@ -1,0 +1,1473 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "version": "__VERSION__",
+    "title": "Amesio - REST API",
+    "description": "REST API Reference",
+    "termsOfService": "https://amesio.com/legal/terms",
+    "contact": {
+      "name": "Amesio Support",
+      "url": "https://amesio.com",
+      "email": "support@amesio.com"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "identifier": "Apache-2.0",
+      "url": "https://spdx.org/licenses/Apache-2.0.html"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.amesio.com",
+      "description": "Production server",
+      "variables": {}
+    }
+  ],
+  "paths": {
+    "/v1/events": {
+      "post": {
+        "tags": [
+          "events"
+        ],
+        "summary": "Create a new calendar event",
+        "externalDocs": {
+          "description": "Documentation",
+          "url": "https://amesio.com/documentation/api/operation/client.v1.events.createEvent"
+        },
+        "operationId": "client.v1.events.createEvent",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Item0"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Item2"
+          },
+          "400": {
+            "$ref": "#/components/responses/Item4"
+          },
+          "401": {
+            "$ref": "#/components/responses/Item6"
+          },
+          "403": {
+            "$ref": "#/components/responses/Item8"
+          },
+          "404": {
+            "$ref": "#/components/responses/Item10"
+          },
+          "500": {
+            "$ref": "#/components/responses/Item12"
+          }
+        },
+        "callbacks": {},
+        "deprecated": false,
+        "security": [
+          {
+            "header-authorization": []
+          }
+        ],
+        "x-documented-scopes": [
+          "OWNER"
+        ]
+      }
+    },
+    "/v1/events/{eventId}/invites": {
+      "post": {
+        "tags": [
+          "events"
+        ],
+        "summary": "Invite a user to an event",
+        "externalDocs": {
+          "description": "Documentation",
+          "url": "https://amesio.com/documentation/api/operation/client.v1.events.createEventInvite"
+        },
+        "operationId": "client.v1.events.createEventInvite",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Item14"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Item15"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Item17"
+          },
+          "400": {
+            "$ref": "#/components/responses/Item4"
+          },
+          "401": {
+            "$ref": "#/components/responses/Item6"
+          },
+          "403": {
+            "$ref": "#/components/responses/Item8"
+          },
+          "404": {
+            "$ref": "#/components/responses/Item10"
+          },
+          "500": {
+            "$ref": "#/components/responses/Item12"
+          }
+        },
+        "callbacks": {},
+        "deprecated": false,
+        "security": [
+          {
+            "header-authorization": []
+          }
+        ],
+        "x-documented-scopes": [
+          "OWNER",
+          "ADMIN"
+        ]
+      }
+    },
+    "/v1/auth/whoami": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Get the authenticated user identity",
+        "externalDocs": {
+          "description": "Documentation",
+          "url": "https://amesio.com/documentation/api/operation/client.v1.users.whoAmI"
+        },
+        "operationId": "client.v1.users.whoAmI",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Item19"
+          },
+          "400": {
+            "$ref": "#/components/responses/Item4"
+          },
+          "401": {
+            "$ref": "#/components/responses/Item6"
+          },
+          "403": {
+            "$ref": "#/components/responses/Item8"
+          },
+          "404": {
+            "$ref": "#/components/responses/Item10"
+          },
+          "500": {
+            "$ref": "#/components/responses/Item12"
+          }
+        },
+        "callbacks": {},
+        "deprecated": false,
+        "security": [
+          {
+            "header-authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Item0": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title",
+            "description": "Event title",
+            "examples": [
+              "Spring Networking Meetup"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Event description",
+            "examples": [
+              "A networking meetup for local founders and engineers. Coffee and snacks provided."
+            ]
+          },
+          "eventMode": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "travel"
+            ],
+            "title": "Event mode",
+            "description": "standard or travel",
+            "examples": [
+              "standard"
+            ]
+          },
+          "startAt": {
+            "type": "string",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "title": "Start",
+            "description": "ISO 8601 start datetime",
+            "examples": [
+              "2025-04-01T09:00:00Z"
+            ]
+          },
+          "endAt": {
+            "type": "string",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "title": "End",
+            "description": "ISO 8601 end datetime",
+            "examples": [
+              "2025-04-01T10:00:00Z"
+            ]
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Timezone",
+            "description": "IANA timezone",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "invite_only"
+            ],
+            "title": "Visibility",
+            "description": "Event visibility",
+            "examples": [
+              "public"
+            ]
+          },
+          "maxParticipants": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "title": "Max participants",
+            "description": "Participant cap",
+            "examples": [
+              30
+            ]
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "description": "Event location",
+            "examples": [
+              "The Hub, 123 Main St, New York, NY"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Event type",
+            "description": "Category the event belongs to. Discovery matches its category chips against this, so an event created without one cannot be found by category.",
+            "examples": [
+              "Music"
+            ]
+          },
+          "locationLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "title": "Latitude",
+            "description": "Latitude of the venue. Required, with longitude, for the event to appear in any radius search.",
+            "examples": [
+              45.4642
+            ]
+          },
+          "locationLng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "title": "Longitude",
+            "description": "Longitude of the venue. Required, with latitude, for the event to appear in any radius search.",
+            "examples": [
+              9.19
+            ]
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "title": "Cover image URL",
+            "description": "Cover image shown on the event page and in discovery listings.",
+            "examples": [
+              "https://cdn.amesio.com/events/cover.webp"
+            ]
+          },
+          "ogCardUrl": {
+            "type": "string",
+            "title": "OG card URL",
+            "description": "Open Graph card image used when the event link is shared.",
+            "examples": [
+              "https://cdn.amesio.com/events/og.png"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "URL slug",
+            "examples": [
+              "spring-networking-meetup"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "eventMode",
+          "startAt",
+          "endAt",
+          "timezone",
+          "visibility"
+        ],
+        "additionalProperties": false
+      },
+      "Item1": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "event"
+            ],
+            "title": "Kind",
+            "description": "Entity kind identifier.",
+            "examples": [
+              "event"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "title": "ID",
+            "description": "Event identifier.",
+            "examples": [
+              "33c026bb-7141-4acf-b732-b4c36ddc095d"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Event title.",
+            "examples": [
+              "Spring Networking Meetup"
+            ]
+          },
+          "description": {
+            "title": "Description",
+            "description": "Event description.",
+            "examples": [
+              "A networking meetup for local founders and engineers. Coffee and snacks provided."
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "eventMode": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "travel"
+            ],
+            "title": "Event mode",
+            "description": "Event mode (standard or travel).",
+            "examples": [
+              "standard"
+            ]
+          },
+          "eventType": {
+            "title": "Event type",
+            "description": "Event type.",
+            "examples": [
+              "meetup"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "startAt": {
+            "type": "string",
+            "title": "Start at",
+            "description": "Event start datetime.",
+            "examples": [
+              "2025-04-01T09:00:00Z"
+            ]
+          },
+          "endAt": {
+            "type": "string",
+            "title": "End at",
+            "description": "Event end datetime.",
+            "examples": [
+              "2025-04-01T10:00:00Z"
+            ]
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "description": "Event timezone.",
+            "examples": [
+              "America/New_York"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "invite_only"
+            ],
+            "title": "Visibility",
+            "description": "Event visibility.",
+            "examples": [
+              "public"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "cancelled"
+            ],
+            "title": "Status",
+            "description": "Event status.",
+            "examples": [
+              "published"
+            ]
+          },
+          "maxParticipants": {
+            "title": "Max participants",
+            "description": "Maximum number of participants.",
+            "examples": [
+              30
+            ],
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "location": {
+            "title": "Location",
+            "description": "Event location.",
+            "examples": [
+              "The Hub, 123 Main St, New York, NY"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "locationLat": {
+            "title": "Location latitude",
+            "description": "Location latitude.",
+            "examples": [
+              40.7128
+            ],
+            "nullable": true,
+            "type": "number"
+          },
+          "locationLng": {
+            "title": "Location longitude",
+            "description": "Location longitude.",
+            "examples": [
+              -74.006
+            ],
+            "nullable": true,
+            "type": "number"
+          },
+          "organizerId": {
+            "type": "string",
+            "title": "Organizer ID",
+            "description": "User ID of the event organizer.",
+            "examples": [
+              "4d5e6f7a-8b9c-4d0e-af1b-2c3d4e5f6a7b"
+            ]
+          },
+          "goingCount": {
+            "type": "number",
+            "title": "Going count",
+            "description": "Number of confirmed participants.",
+            "examples": [
+              12
+            ]
+          },
+          "slug": {
+            "title": "Slug",
+            "description": "URL-friendly slug.",
+            "examples": [
+              "spring-networking-meetup"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "pageViewCount": {
+            "type": "number",
+            "title": "Page view count",
+            "description": "Number of page views.",
+            "examples": [
+              248
+            ]
+          },
+          "coverImageUrl": {
+            "title": "Cover image URL",
+            "description": "Cover image URL.",
+            "examples": [
+              "https://cdn.amesio.com/events/spring-networking-meetup/cover.jpg"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "ogCardUrl": {
+            "title": "OG card URL",
+            "description": "Open Graph card URL.",
+            "examples": [
+              "https://cdn.amesio.com/events/spring-networking-meetup/og-card.png"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "moderationStatus": {
+            "type": "string",
+            "title": "Moderation status",
+            "description": "Content moderation status.",
+            "examples": [
+              "approved"
+            ]
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Created at",
+            "description": "Creation timestamp in milliseconds.",
+            "examples": [
+              1740787200000
+            ]
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updated at",
+            "description": "Last update timestamp in milliseconds.",
+            "examples": [
+              1741392000000
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "description",
+          "eventMode",
+          "eventType",
+          "startAt",
+          "endAt",
+          "timezone",
+          "visibility",
+          "status",
+          "maxParticipants",
+          "location",
+          "locationLat",
+          "locationLng",
+          "organizerId",
+          "goingCount",
+          "slug",
+          "pageViewCount",
+          "coverImageUrl",
+          "ogCardUrl",
+          "moderationStatus",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Item3": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "BadRequest"
+            ],
+            "title": "Error code",
+            "description": "A machine-readable string identifying the type of error. Use this value to handle specific failure conditions programmatically in your integration."
+          },
+          "message": {
+            "type": "string",
+            "title": "Error message",
+            "description": "A human-readable description of what went wrong, suitable for logging and debugging. Branch on `code`, not on this text — its wording may change without notice."
+          },
+          "details": {
+            "type": "object",
+            "title": "Error details",
+            "description": "Optional, error-specific context as key/value pairs (for example, which fields failed validation)."
+          }
+        },
+        "required": [
+          "kind",
+          "code"
+        ]
+      },
+      "Item5": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "Unauthorized"
+            ],
+            "title": "Error code",
+            "description": "A machine-readable string identifying the type of error. Use this value to handle specific failure conditions programmatically in your integration."
+          },
+          "message": {
+            "type": "string",
+            "title": "Error message",
+            "description": "A human-readable description of what went wrong, suitable for logging and debugging. Branch on `code`, not on this text — its wording may change without notice."
+          },
+          "details": {
+            "type": "object",
+            "title": "Error details",
+            "description": "Optional, error-specific context as key/value pairs (for example, which fields failed validation)."
+          }
+        },
+        "required": [
+          "kind",
+          "code"
+        ]
+      },
+      "Item7": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "Forbidden"
+            ],
+            "title": "Error code",
+            "description": "A machine-readable string identifying the type of error. Use this value to handle specific failure conditions programmatically in your integration."
+          },
+          "message": {
+            "type": "string",
+            "title": "Error message",
+            "description": "A human-readable description of what went wrong, suitable for logging and debugging. Branch on `code`, not on this text — its wording may change without notice."
+          },
+          "details": {
+            "type": "object",
+            "title": "Error details",
+            "description": "Optional, error-specific context as key/value pairs (for example, which fields failed validation)."
+          }
+        },
+        "required": [
+          "kind",
+          "code"
+        ]
+      },
+      "Item9": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "NotFound"
+            ],
+            "title": "Error code",
+            "description": "A machine-readable string identifying the type of error. Use this value to handle specific failure conditions programmatically in your integration."
+          },
+          "message": {
+            "type": "string",
+            "title": "Error message",
+            "description": "A human-readable description of what went wrong, suitable for logging and debugging. Branch on `code`, not on this text — its wording may change without notice."
+          },
+          "details": {
+            "type": "object",
+            "title": "Error details",
+            "description": "Optional, error-specific context as key/value pairs (for example, which fields failed validation)."
+          }
+        },
+        "required": [
+          "kind",
+          "code"
+        ]
+      },
+      "Item11": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "error"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "InternalServerError"
+            ],
+            "title": "Error code",
+            "description": "A machine-readable string identifying the type of error. Use this value to handle specific failure conditions programmatically in your integration."
+          },
+          "message": {
+            "type": "string",
+            "title": "Error message",
+            "description": "A human-readable description of what went wrong, suitable for logging and debugging. Branch on `code`, not on this text — its wording may change without notice."
+          },
+          "details": {
+            "type": "object",
+            "title": "Error details",
+            "description": "Optional, error-specific context as key/value pairs (for example, which fields failed validation)."
+          }
+        },
+        "required": [
+          "kind",
+          "code"
+        ]
+      },
+      "Item13": {
+        "type": "string",
+        "allOf": [
+          {
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          {
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-4000-8000-000000000000|ffffffff-ffff-4fff-8fff-ffffffffffff)$"
+          }
+        ],
+        "title": "Event ID",
+        "description": "UUID of the event",
+        "examples": [
+          "33c026bb-7141-4acf-b732-b4c36ddc095d"
+        ]
+      },
+      "Item15": {
+        "type": "object",
+        "properties": {
+          "inviteeUsername": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Invitee username",
+            "description": "Username (slug) of the user to invite",
+            "examples": [
+              "jordan-lee"
+            ]
+          },
+          "inviteeEmail": {
+            "type": "string",
+            "allOf": [
+              {
+                "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+              },
+              {
+                "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+              }
+            ],
+            "title": "Invitee email",
+            "description": "Email of the person to invite",
+            "examples": [
+              "jordan.lee@example.com"
+            ]
+          },
+          "inviteeUserId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "title": "Invitee user ID",
+            "description": "User id of a friend to invite; use it for friends with no username",
+            "examples": [
+              "4d5e6f7a-8b9c-4d0e-af1b-2c3d4e5f6a7b"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "participant",
+              "co-host"
+            ],
+            "title": "Role",
+            "description": "Role to assign",
+            "examples": [
+              "participant"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Item16": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "ID",
+            "description": "Invitation identifier.",
+            "examples": [
+              "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d"
+            ]
+          },
+          "eventId": {
+            "type": "string",
+            "title": "Event ID",
+            "description": "Event identifier.",
+            "examples": [
+              "33c026bb-7141-4acf-b732-b4c36ddc095d"
+            ]
+          },
+          "invitedBy": {
+            "type": "string",
+            "title": "Invited by",
+            "description": "User ID of the inviter.",
+            "examples": [
+              "4d5e6f7a-8b9c-4d0e-af1b-2c3d4e5f6a7b"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "participant",
+              "co-host"
+            ],
+            "title": "Role",
+            "description": "Assigned role.",
+            "examples": [
+              "participant"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "title": "Method",
+            "description": "Invitation method.",
+            "examples": [
+              "email"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "expired"
+            ],
+            "title": "Status",
+            "description": "Invitation status.",
+            "examples": [
+              "pending"
+            ]
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Created at",
+            "description": "Creation timestamp in milliseconds.",
+            "examples": [
+              1740787200000
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "eventId",
+          "invitedBy",
+          "role",
+          "method",
+          "status",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "Item18": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "user"
+            ],
+            "title": "Resource kind",
+            "description": "A string discriminator that identifies the shape of this response object. Use this field to determine how to parse the response when working with union or polymorphic types.",
+            "examples": [
+              "user"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "allOf": [
+              {
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+              }
+            ],
+            "title": "User ID",
+            "description": "Unique identifier of the authenticated user.",
+            "examples": [
+              "8e64b84a-10d0-461b-a964-eb0dd56eae59"
+            ]
+          },
+          "createdAt": {
+            "type": "number",
+            "title": "Created at",
+            "description": "Unix timestamp in milliseconds representing when this resource was created.",
+            "examples": [
+              605660400000
+            ]
+          },
+          "updatedAt": {
+            "type": "number",
+            "title": "Updated at",
+            "description": "Unix timestamp in milliseconds representing when this resource was last updated.",
+            "examples": [
+              1097013600000
+            ]
+          },
+          "deletedAt": {
+            "title": "Deleted at",
+            "description": "Unix timestamp in milliseconds representing when this resource was soft-deleted, or `null` if the resource has not been deleted.",
+            "examples": [
+              null
+            ],
+            "nullable": true,
+            "type": "number"
+          },
+          "name": {
+            "type": "string",
+            "title": "User display name",
+            "description": "The display name of the authenticated user.",
+            "examples": [
+              "John Doe"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "allOf": [
+              {
+                "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+              },
+              {
+                "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+              }
+            ],
+            "title": "User email address",
+            "description": "The email address of the authenticated user.",
+            "examples": [
+              "user@example.com"
+            ]
+          },
+          "avatarUrl": {
+            "title": "Avatar URL",
+            "description": "Absolute CDN URL of the user's current avatar image, or `null` when the user has none. Written by `POST /v1/users/me/avatar` for generated avatars and presets, and for an uploaded photo only once image moderation approves it (see `avatarReview`); cleared by `PATCH /v1/users/me` with `avatar: null`. Always present in the response.",
+            "examples": [
+              "https://cdn.amesio.com/avatars/V1StGXR8_Z5jdHi6B-myT.webp"
+            ],
+            "nullable": true,
+            "type": "string"
+          },
+          "avatarConfig": {
+            "title": "Avatar configuration",
+            "description": "The saved avatar-builder configuration, persisted as a JSON string and returned parsed. `null` when the user never generated an avatar (a preset stores no configuration) or when the stored JSON cannot be parsed. Clients use it to repaint the avatar locally instead of waiting on a CDN fetch. Always present in the response.",
+            "examples": [
+              {
+                "type": "avatar",
+                "config": {
+                  "skin": "pale",
+                  "top": "shortFlat",
+                  "hairColor": "blonde",
+                  "clothing": "shirtCrewNeck",
+                  "eyes": "default",
+                  "eyebrows": "defaultNatural",
+                  "mouth": "default",
+                  "backgroundColor": "#E5E5E5"
+                }
+              }
+            ],
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "avatar"
+                ],
+                "title": "Configuration kind",
+                "description": "Discriminator of the stored envelope. `POST /v1/users/me/avatar` is its only writer and always stamps \"avatar\", including when the image was uploaded rather than generated.",
+                "examples": [
+                  "avatar"
+                ]
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {},
+                "title": "Avatar builder options",
+                "description": "The Avataaars options the avatar was built from: skin, top, hairColor, clothing, eyes, eyebrows, mouth and backgroundColor, plus the optional hatColor, accessories, accessoriesColor, facialHair, facialHairColor, clothingGraphic and clothingColor keys. Left open rather than enumerated because the value is replayed from storage as written and the server never re-validates it."
+              }
+            },
+            "required": [
+              "type",
+              "config"
+            ],
+            "additionalProperties": false
+          },
+          "avatarReview": {
+            "title": "Photo review",
+            "description": "The moderation state of the user's latest uploaded profile photo, or `null` when there is none (or it was discarded by a generated avatar, a preset or a removal). An uploaded photo becomes the `avatarUrl` only once moderation approves it; until then only the user sees it. Scores and model details are never returned. Always present in the response.",
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected",
+                  "needs_review"
+                ],
+                "title": "Review status",
+                "description": "Where the latest uploaded photo stands. `pending`: waiting for the automatic moderation check, usually a few seconds. `approved`: published, and now the `avatarUrl`. `rejected`: refused by moderation and deleted; the previous avatar stays. `needs_review`: held for a human review; the previous avatar stays meanwhile.",
+                "examples": [
+                  "pending"
+                ]
+              },
+              "submittedAt": {
+                "type": "string",
+                "title": "Submitted at",
+                "description": "ISO 8601 timestamp of the upload.",
+                "examples": [
+                  "2026-09-23T10:30:00.000Z"
+                ]
+              },
+              "decidedAt": {
+                "title": "Decided at",
+                "description": "ISO 8601 timestamp of the moderation decision, or `null` while the photo is still `pending`.",
+                "examples": [
+                  null
+                ],
+                "nullable": true,
+                "type": "string"
+              },
+              "previewUrl": {
+                "title": "Preview URL",
+                "description": "Always `null` on this route, which does not sign one. `GET /v1/users/me` returns a presigned preview (15 minutes) while the photo is `pending` or `needs_review`.",
+                "examples": [
+                  null
+                ],
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "submittedAt",
+              "decidedAt",
+              "previewUrl"
+            ],
+            "additionalProperties": false
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "locale": {
+                "type": "string",
+                "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+                "title": "Locale",
+                "description": "User locale preference in BCP 47 format (e.g., en-US, fr).",
+                "examples": [
+                  "en-US"
+                ]
+              },
+              "fontSize": {
+                "type": "integer",
+                "minimum": 8,
+                "maximum": 32,
+                "title": "Font size",
+                "description": "User font size preference (8-32).",
+                "examples": [
+                  14
+                ]
+              },
+              "theme": {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "dark",
+                  "system"
+                ],
+                "title": "Theme",
+                "description": "User theme preference (light, dark, or system).",
+                "examples": [
+                  "dark"
+                ]
+              },
+              "highContrast": {
+                "type": "boolean",
+                "title": "High contrast",
+                "description": "When true, the UI renders with a high-contrast palette for improved accessibility.",
+                "examples": [
+                  false
+                ]
+              },
+              "reducedMotion": {
+                "type": "boolean",
+                "title": "Reduced motion",
+                "description": "When true, the UI minimizes non-essential animations and transitions for users sensitive to motion.",
+                "examples": [
+                  false
+                ]
+              },
+              "accent": {
+                "type": "string",
+                "title": "Accent color",
+                "description": "Theme accent color token applied across the UI.",
+                "examples": [
+                  "amber"
+                ]
+              },
+              "density": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "comfortable",
+                  "spacious"
+                ],
+                "title": "UI density",
+                "description": "Layout density preference controlling spacing and element sizing across the UI.",
+                "examples": [
+                  "comfortable"
+                ]
+              },
+              "conflictDisplay": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "badge",
+                  "block"
+                ],
+                "title": "Conflict display",
+                "description": "How overlapping events are surfaced on the calendar: \"off\" hides conflict indicators, \"badge\" shows a small marker, and \"block\" renders the overlap as a distinct blocked region.",
+                "examples": [
+                  "badge"
+                ]
+              },
+              "dateFormat": {
+                "type": "string",
+                "title": "Date format",
+                "description": "Preferred date display pattern applied across the UI (e.g. a strftime/Unicode token string such as \"DD/MM/YYYY\" or \"MM/DD/YYYY\").",
+                "examples": [
+                  "DD/MM/YYYY"
+                ]
+              },
+              "timeFormat": {
+                "type": "string",
+                "enum": [
+                  "12h",
+                  "24h"
+                ],
+                "title": "Time format",
+                "description": "Preferred clock format for rendering times: \"12h\" for a 12-hour clock with AM/PM, or \"24h\" for a 24-hour clock. Absent when the user has not chosen one (Automatic): the app then follows the device region's clock.",
+                "examples": [
+                  "24h"
+                ]
+              },
+              "weekStart": {
+                "type": "string",
+                "enum": [
+                  "sunday",
+                  "monday",
+                  "saturday"
+                ],
+                "title": "Week start",
+                "description": "First day of the week shown in the calendar grid.",
+                "examples": [
+                  "monday"
+                ]
+              },
+              "schedule": {
+                "type": "object",
+                "properties": {
+                  "showWeekNumbers": {
+                    "type": "boolean",
+                    "title": "Show week numbers",
+                    "description": "When true, the calendar displays ISO week numbers alongside the days.",
+                    "examples": [
+                      true
+                    ]
+                  },
+                  "startHour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23,
+                    "title": "Day start hour",
+                    "description": "First hour (0-23) shown in the day/week agenda grid.",
+                    "examples": [
+                      8
+                    ]
+                  },
+                  "endHour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23,
+                    "title": "Day end hour",
+                    "description": "Last hour (0-23) shown in the day/week agenda grid.",
+                    "examples": [
+                      20
+                    ]
+                  },
+                  "showWeekends": {
+                    "type": "boolean",
+                    "title": "Show weekends",
+                    "description": "When false, the week view and the schedule leave out Saturday and Sunday. Absent means weekends are shown.",
+                    "examples": [
+                      true
+                    ]
+                  },
+                  "showDeclined": {
+                    "type": "boolean",
+                    "title": "Show declined events",
+                    "description": "When true, events the user declined stay on the calendar, drawn as declined. Absent means they are hidden.",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "colorByGroup": {
+                    "type": "boolean",
+                    "title": "Color-code by group",
+                    "description": "When true, the calendar colors events by the group they belong to. Absent means off.",
+                    "examples": [
+                      false
+                    ]
+                  },
+                  "eventStyle": {
+                    "type": "string",
+                    "enum": [
+                      "filled",
+                      "raised"
+                    ],
+                    "title": "Event style",
+                    "description": "How an event block is drawn in the hours view: `filled` in its colour, or `raised` with a colour bar. Absent means `filled`.",
+                    "examples": [
+                      "filled"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "title": "Schedule preferences",
+                "description": "Calendar and agenda display preferences: showWeekNumbers, startHour, endHour, showWeekends, showDeclined, and colorByGroup."
+              }
+            },
+            "additionalProperties": false,
+            "title": "User preferences",
+            "description": "A map of display preferences. Omitted keys retain their current values."
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date of birth",
+            "description": "The user's date of birth as an ISO 8601 calendar date (YYYY-MM-DD). Re-exposed on read so onboarding can re-hydrate the field.",
+            "examples": [
+              "1995-04-23"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country of residence",
+            "description": "The user's country of residence as an ISO 3166-1 alpha-2 code, uppercase. Re-exposed on read so onboarding can re-hydrate the field and the client can apply the matching minimum-age rule.",
+            "examples": [
+              "NL"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "email",
+          "avatarUrl",
+          "avatarConfig",
+          "avatarReview"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parameters": {
+      "Item14": {
+        "name": "eventId",
+        "in": "path",
+        "required": true,
+        "deprecated": false,
+        "allowEmptyValue": false,
+        "schema": {
+          "$ref": "#/components/schemas/Item13"
+        }
+      }
+    },
+    "headers": {},
+    "responses": {
+      "Item2": {
+        "description": "",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item1"
+            }
+          }
+        }
+      },
+      "Item4": {
+        "description": "Invalid or malformed request",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item3"
+            }
+          }
+        }
+      },
+      "Item6": {
+        "description": "Authentication required",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item5"
+            }
+          }
+        }
+      },
+      "Item8": {
+        "description": "Insufficient permissions",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item7"
+            }
+          }
+        }
+      },
+      "Item10": {
+        "description": "Resource not found",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item9"
+            }
+          }
+        }
+      },
+      "Item12": {
+        "description": "Unexpected server-side error",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item11"
+            }
+          }
+        }
+      },
+      "Item17": {
+        "description": "",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item16"
+            }
+          }
+        }
+      },
+      "Item19": {
+        "description": "",
+        "headers": {},
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Item18"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "header-authorization": {
+        "type": "oauth2",
+        "description": "A valid token from this authorizer is the only requirement the API enforces. Scopes listed for this scheme, or on an operation as x-documented-scopes, are documentation only and are not enforced by the gateway or the runtime: any role, scope or ownership check happens inside the operation itself.",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://__OAUTH2_AUTHORIZATION_URL__",
+            "tokenUrl": "https://__OAUTH2_TOKEN_URL__",
+            "scopes": {
+              "OWNER": "OWNER (documentation only, not enforced)",
+              "ADMIN": "ADMIN (documentation only, not enforced)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [],
+  "tags": [
+    {
+      "name": "events",
+      "externalDocs": {
+        "description": "Tag \"events\"",
+        "url": "https://amesio.com/documentation/api/tag/events"
+      }
+    },
+    {
+      "name": "users",
+      "externalDocs": {
+        "description": "Tag \"users\"",
+        "url": "https://amesio.com/documentation/api/tag/users"
+      }
+    }
+  ],
+  "externalDocs": {
+    "description": "Documentation",
+    "url": "https://amesio.com/documentation/api"
+  }
+}
