@@ -1,0 +1,40 @@
+{
+  "name": "@amesio/openapi",
+  "private": false,
+  "version": "1.0.0",
+  "description": "The public Amesio API as an OpenAPI 3.1 document",
+  "author": "Amesio <support@amesio.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://amesio.com/business/docs/sdks/openapi",
+  "keywords": [
+    "amesio",
+    "openapi",
+    "openapi-3.1"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./compact": {
+      "types": "./compact.d.ts",
+      "default": "./compact.js"
+    },
+    "./descriptions/latest.json": "./descriptions/latest.json",
+    "./descriptions/latest-compact.json": "./descriptions/latest-compact.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "compact.js",
+    "compact.d.ts",
+    "descriptions/"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

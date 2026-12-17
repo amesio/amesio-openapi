@@ -1,0 +1,24 @@
+{
+  "name": "@amesio/openapi",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./index.js",
+    "./compact": "./compact.js",
+    "./descriptions/latest.json": "./descriptions/latest.json",
+    "./descriptions/latest-compact.json": "./descriptions/latest-compact.json"
+  },
+  "publish": {
+    "include": [
+      "jsr.json",
+      "README.md",
+      "LICENSE",
+      "index.js",
+      "index.d.ts",
+      "compact.js",
+      "compact.d.ts",
+      "descriptions/latest.json",
+      "descriptions/latest-compact.json"
+    ]
+  }
+}
