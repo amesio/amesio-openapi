@@ -1,5 +1,7 @@
 # Amesio OpenAPI
 
+[<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://god.gw.postman.com/run-collection/25195123-36c07bbb-8f7e-4632-baa2-dc79f7113176?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D25195123-36c07bbb-8f7e-4632-baa2-dc79f7113176%26entityType%3Dcollection%26workspaceId%3D1b7dfcaa-0316-4beb-b5ce-b0da81c86d43)
+
 The public Amesio API as an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0)
 document: every operation, with its parameters, request body, responses,
 the credentials it accepts and the scope it needs. It is generated from the

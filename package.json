@@ -1,7 +1,7 @@
 {
   "name": "@amesio/openapi",
   "private": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The public Amesio API as an OpenAPI 3.1 document",
   "author": "Amesio <support@amesio.com>",
   "license": "Apache-2.0",
