@@ -3,7 +3,7 @@
   "private": false,
   "version": "1.0.5",
   "description": "OpenAPI description of the Amesio API",
-  "author": "Amesio <support@amesio.com>",
+  "author": "Amesio <support+open-source@amesio.com>",
   "license": "Apache-2.0",
   "homepage": "https://amesio.com/business/docs/sdks/openapi",
   "keywords": [
