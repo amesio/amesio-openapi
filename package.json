@@ -1,16 +1,24 @@
 {
   "name": "@amesio/openapi",
   "private": false,
-  "version": "1.0.1",
-  "description": "The public Amesio API as an OpenAPI 3.1 document",
+  "version": "1.0.5",
+  "description": "OpenAPI description of the Amesio API",
   "author": "Amesio <support@amesio.com>",
   "license": "Apache-2.0",
   "homepage": "https://amesio.com/business/docs/sdks/openapi",
   "keywords": [
     "amesio",
+    "amesio-integration",
     "openapi",
     "openapi-3.1"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amesio/amesio-openapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amesio/amesio-openapi/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "types": "./index.d.ts",
@@ -35,6 +43,8 @@
     "descriptions/"
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.0.0",
+    "deno": ">=2.0.0",
+    "bun": ">=1.3.0"
   }
 }

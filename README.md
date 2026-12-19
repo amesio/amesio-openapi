@@ -13,7 +13,7 @@ when an operation changes.
   (`/v1/...`), so the server address has no path of its own.
 - API version: `1` (`info.version`).
 
-## Where to get it
+## Install
 
 - **npm**: [@amesio/openapi](https://www.npmjs.com/package/@amesio/openapi)
 
@@ -32,17 +32,9 @@ when an operation changes.
 
 - Node.js `>=22.0.0` (the package's `engines`), from npm or JSR.
 - Deno 2.x, tested on Deno 2.9.8, from JSR.
-
-## Files
-
-| File | What it is |
-|---|---|
-| `descriptions/latest.json` | The document with every schema written out in place, for tools that do not follow `$ref`. |
-| `descriptions/latest-compact.json` | The same document with shared schemas under `components` and referenced with `$ref`: smaller, for tools that resolve references. |
-| `index.js`, `index.d.ts` | The package's entry, `@amesio/openapi`: `description`, the first document, typed as `OpenApiDocument`. |
-| `compact.js`, `compact.d.ts` | `@amesio/openapi/compact`: `compactDescription`, the second. |
-| `package.json`, `jsr.json` | The package's manifests on npm and JSR. |
-| `LICENSE` | Apache-2.0, as `info.license` states. |
+- Bun `>=1.3.0`, tested on Bun 1.3.4, from npm.
+- Cloudflare Workers, tested on workerd 1.20261216.1, from npm, bundled by Wrangler with no `nodejs_compat` flag.
+- Browsers, through your bundler.
 
 ## Use it
 
@@ -87,6 +79,33 @@ deno run main.ts
 
 The descriptions are imported, not read from disk, so Deno needs no
 permission.
+
+#### Bun
+
+The Node.js example runs unchanged: `bun add @amesio/openapi`, then
+`bun main.ts`.
+
+#### Cloudflare Workers
+
+A worker that serves the description, for a tool that reads it from a URL:
+
+```typescript workerd
+import { description } from '@amesio/openapi';
+
+export default {
+  fetch(): Response {
+    return Response.json(description);
+  },
+};
+```
+
+```bash
+npm install @amesio/openapi
+npx wrangler deploy
+```
+
+Wrangler bundles the description into the worker (it reads import
+attributes), with no `nodejs_compat` flag.
 
 ### Generate a client
 
